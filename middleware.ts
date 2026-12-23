@@ -1,19 +1,23 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { type NextRequest, NextResponse } from 'next/server';
+import { getSupabaseConfig } from '@/lib/supabase-config';
 
 export async function middleware(request: NextRequest) {
   const isHome = request.nextUrl.pathname === '/';
   const confirmationCode = isHome ? request.nextUrl.searchParams.get('code') : null;
+  const confirmationError = isHome && request.nextUrl.searchParams.has('error_code');
+  const failurePath = '/?mode=in&confirmation=failed';
+  if (confirmationError) return NextResponse.redirect(new URL(failurePath, request.url));
   if (isHome && !confirmationCode) return NextResponse.next();
 
-  const { NEXT_PUBLIC_SUPABASE_URL: url, NEXT_PUBLIC_SUPABASE_ANON_KEY: anonKey } = process.env;
-
-  if (!url || !anonKey) {
-    return NextResponse.redirect(new URL('/', request.url));
+  const config = getSupabaseConfig();
+  if (!config) {
+    return NextResponse.redirect(new URL(isHome ? failurePath : '/?mode=in', request.url));
   }
 
   let response = NextResponse.next({ request });
-  const supabase = createServerClient(url, anonKey, {
+  const supabase = createServerClient(config.url, config.key, {
+    cookieOptions: { httpOnly: true },
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
@@ -34,7 +38,7 @@ export async function middleware(request: NextRequest) {
 
   if (confirmationCode) {
     const { error } = await supabase.auth.exchangeCodeForSession(confirmationCode);
-    const redirect = NextResponse.redirect(new URL(error ? '/?confirmation=failed' : '/account', request.url));
+    const redirect = NextResponse.redirect(new URL(error ? failurePath : '/account', request.url));
     for (const cookie of response.cookies.getAll()) {
       redirect.cookies.set(cookie);
     }

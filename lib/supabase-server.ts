@@ -1,16 +1,15 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { cookies } from 'next/headers';
+import { getSupabaseConfig } from './supabase-config';
 
 export async function createClient({ readOnly = false } = {}) {
-  const { NEXT_PUBLIC_SUPABASE_URL: url, NEXT_PUBLIC_SUPABASE_ANON_KEY: anonKey } = process.env;
-
-  if (!url || !anonKey) {
-    throw new Error('Supabase is not configured.');
-  }
+  const config = getSupabaseConfig();
+  if (!config) return null;
 
   const cookieStore = await cookies();
 
-  return createServerClient(url, anonKey, {
+  return createServerClient(config.url, config.key, {
+    cookieOptions: { httpOnly: true },
     cookies: {
       getAll() {
         return cookieStore.getAll();
