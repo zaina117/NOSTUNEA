@@ -3,7 +3,7 @@ NOSTUNEA — ملفات النشر
 مهم: هذا المشروع مبني بـ Next.js ويحتاج نشرًا يدعم Next.js؛ لا ترفعي ZIP إلى Netlify Drop.
 
 إعداد متغيرات البيئة في Netlify:
-NEXT_PUBLIC_SUPABASE_URL = https://gufeqtxcqvoaelyyttfp.supabase.co
+NEXT_PUBLIC_SUPABASE_URL = https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY = ضعي هنا قيمة Publishable Key التي نسختِها من Supabase
 
 بعد رفع المشروع عبر GitHub وربطه بـ Netlify، أضيفي المتغيرين من:
