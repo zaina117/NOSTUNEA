@@ -34,7 +34,7 @@ type ListeningPost = {
 export default async function AccountPage({
   searchParams,
 }: {
-  searchParams: Promise<{ profile?: string }>;
+  searchParams: Promise<{ profile?: string; music?: string; entry?: string }>;
 }) {
   const supabase = await createClient();
   if (!supabase) redirect('/?mode=in');
