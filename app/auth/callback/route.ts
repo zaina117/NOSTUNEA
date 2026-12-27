@@ -6,19 +6,13 @@ export async function GET(request: NextRequest) {
   const code = requestUrl.searchParams.get('code');
   const authError = requestUrl.searchParams.get('error');
 
-  if (authError || !code) {
-    return NextResponse.redirect(new URL('/?mode=in&auth_error=callback', requestUrl.origin));
-  }
+  if (authError || !code) return NextResponse.redirect(new URL('/login?auth_error=callback', requestUrl.origin));
 
   const supabase = await createClient();
-  if (!supabase) {
-    return NextResponse.redirect(new URL('/?mode=in&auth_error=configuration', requestUrl.origin));
-  }
+  if (!supabase) return NextResponse.redirect(new URL('/login?auth_error=configuration', requestUrl.origin));
 
   const { error } = await supabase.auth.exchangeCodeForSession(code);
-  if (error) {
-    return NextResponse.redirect(new URL('/?mode=in&auth_error=exchange', requestUrl.origin));
-  }
+  if (error) return NextResponse.redirect(new URL('/login?auth_error=exchange', requestUrl.origin));
 
-  return NextResponse.redirect(new URL('/account', requestUrl.origin));
+  return NextResponse.redirect(new URL('/', requestUrl.origin));
 }
