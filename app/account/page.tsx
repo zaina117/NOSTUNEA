@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase-server';
 import { uploadAvatar } from './actions';
@@ -36,7 +37,7 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
   return (
     <main className="min-h-screen bg-[#f8f6f0] px-5 py-12 text-[#263b31]">
       <div className="mx-auto max-w-3xl">
-        <a href="/" className="text-sm font-semibold text-[#8a7770] hover:text-[#263b31]">← NOSTUNEA</a>
+        <Link href="/" className="text-sm font-semibold text-[#8a7770] hover:text-[#263b31]">← NOSTUNEA</Link>
         <section className="mt-8 rounded-3xl border border-[#e8e1d6] bg-white p-7 shadow-sm md:p-10">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#a58b7d]">Your listening space</p>
           <div className="mt-7 flex flex-col gap-6 sm:flex-row sm:items-center">
