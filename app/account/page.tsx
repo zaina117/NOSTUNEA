@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase-server';
-import { updateProfile } from './actions';
+import { addListeningEntry, addMusicToShelf, updateProfile } from './actions';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Your profile | NOSTUNEA' };
@@ -126,6 +126,10 @@ export default async function AccountPage({
 
         {params.profile === 'saved' && <p role="status" className="mt-5 rounded-xl bg-[#e8efe7] p-4 text-sm">Your profile changes have been saved.</p>}
         {params.profile === 'error' && <p role="alert" className="mt-5 rounded-xl bg-[#f7e9e5] p-4 text-sm">We could not save those changes. Check your username (3–24 letters, numbers, dots or underscores) and try again.</p>}
+        {params.music === 'saved' && <p role="status" className="mt-5 rounded-xl bg-[#e8efe7] p-4 text-sm">Added to your music shelf.</p>}
+        {params.music === 'error' && <p role="alert" className="mt-5 rounded-xl bg-[#f7e9e5] p-4 text-sm">Could not add that music. Please check the details and try again.</p>}
+        {params.entry === 'saved' && <p role="status" className="mt-5 rounded-xl bg-[#e8efe7] p-4 text-sm">Your listening entry has been added.</p>}
+        {params.entry === 'error' && <p role="alert" className="mt-5 rounded-xl bg-[#f7e9e5] p-4 text-sm">Could not save that entry. Please check the details and try again.</p>}
 
         <section id="edit-profile" className="mt-8 rounded-[1.5rem] border border-[#e7dfd3] bg-[#fbf9f4] p-6 md:p-8">
           <details>
@@ -154,6 +158,14 @@ export default async function AccountPage({
             <div><p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#ad7772]">Collected with feeling</p><h2 className="mt-2 font-display text-3xl">Your music shelf</h2></div>
             <span className="text-xs text-[#899087]">{items.length} saved items</span>
           </div>
+          <form action={addMusicToShelf} className="mt-5 grid gap-3 rounded-2xl border border-[#e7dfd3] bg-[#fbf9f4] p-5 md:grid-cols-4">
+            <input name="music_title" required maxLength={120} placeholder="Song, album or artist" className="rounded-xl border border-[#e3dbcf] bg-white p-3 text-sm outline-none focus:border-[#29463b]" />
+            <input name="artist_name" required maxLength={120} placeholder="Artist name" className="rounded-xl border border-[#e3dbcf] bg-white p-3 text-sm outline-none focus:border-[#29463b]" />
+            <select name="music_type" className="rounded-xl border border-[#e3dbcf] bg-white p-3 text-sm outline-none focus:border-[#29463b]">
+              <option value="song">Song</option><option value="album">Album</option><option value="artist">Favorite artist</option>
+            </select>
+            <button className="rounded-full bg-[#29463b] px-5 py-3 text-xs font-bold text-[#f8f3e9]">Add to favorites</button>
+          </form>
           {collections.length === 0 ? (
             <div className="mt-5 rounded-2xl border border-dashed border-[#d8d0c4] p-8 text-center text-sm text-[#899087]">Your music shelf is waiting for its first song or album.</div>
           ) : (
@@ -180,6 +192,14 @@ export default async function AccountPage({
         <section className="mt-12">
           <p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#ad7772]">Your listening diary</p>
           <h2 className="mt-2 font-display text-3xl">Recent entries</h2>
+          <form action={addListeningEntry} className="mt-5 grid gap-3 rounded-2xl border border-[#e7dfd3] bg-[#fbf9f4] p-5 md:grid-cols-2">
+            <input name="music_title" required maxLength={120} placeholder="What did you listen to?" className="rounded-xl border border-[#e3dbcf] bg-white p-3 text-sm outline-none focus:border-[#29463b]" />
+            <input name="artist_name" required maxLength={120} placeholder="Artist name" className="rounded-xl border border-[#e3dbcf] bg-white p-3 text-sm outline-none focus:border-[#29463b]" />
+            <select name="music_type" className="rounded-xl border border-[#e3dbcf] bg-white p-3 text-sm"><option value="song">Song</option><option value="album">Album</option></select>
+            <select name="rating" defaultValue="" className="rounded-xl border border-[#e3dbcf] bg-white p-3 text-sm"><option value="">No rating</option><option value="5">5 — Loved it</option><option value="4.5">4.5</option><option value="4">4</option><option value="3.5">3.5</option><option value="3">3</option><option value="2.5">2.5</option><option value="2">2</option><option value="1.5">1.5</option><option value="1">1</option><option value="0.5">0.5</option><option value="0">0</option></select>
+            <textarea name="body" maxLength={1000} rows={3} placeholder="Add a note or caption (optional)" className="rounded-xl border border-[#e3dbcf] bg-white p-3 text-sm md:col-span-2" />
+            <div className="md:col-span-2"><button className="rounded-full bg-[#29463b] px-6 py-3 text-xs font-bold text-[#f8f3e9]">Publish entry</button></div>
+          </form>
           {posts.length === 0 ? (
             <div className="mt-5 rounded-2xl border border-dashed border-[#d8d0c4] p-8 text-center text-sm text-[#899087]">Your reviews and listening notes will appear here.</div>
           ) : (
