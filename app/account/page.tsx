@@ -153,7 +153,7 @@ export default async function AccountPage({
           </details>
         </section>
 
-        <section className="mt-12">
+        <section id="music-shelf" className="mt-12">
           <div className="flex items-end justify-between gap-4">
             <div><p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#ad7772]">Collected with feeling</p><h2 className="mt-2 font-display text-3xl">Your music shelf</h2></div>
             <span className="text-xs text-[#899087]">{items.length} saved items</span>
@@ -189,7 +189,7 @@ export default async function AccountPage({
           {(albums.length > 0 || songs.length > 0 || artists.length > 0) && <p className="mt-4 text-xs text-[#899087]">Shelf includes {albums.length} albums, {songs.length} songs and {artists.length} artists.</p>}
         </section>
 
-        <section className="mt-12">
+        <section id="listening-diary" className="mt-12">
           <p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#ad7772]">Your listening diary</p>
           <h2 className="mt-2 font-display text-3xl">Recent entries</h2>
           <form action={addListeningEntry} className="mt-5 grid gap-3 rounded-2xl border border-[#e7dfd3] bg-[#fbf9f4] p-5 md:grid-cols-2">
